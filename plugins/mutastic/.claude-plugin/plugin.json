@@ -1,7 +1,7 @@
 {
   "name": "mutastic",
-  "version": "0.3.0",
-  "description": "Mutation testing for Java and Rust, for coding agents: the mutastic skill, and a gate in the agent's Stop hook that holds 'done' until the tests catch what the change does.",
+  "version": "0.4.0",
+  "description": "Mutation testing for Java, Kotlin, Rust and Swift, for coding agents: the mutastic skill, a backlog skill that works through a project's missed mutants, and a gate in the agent's Stop hook that holds 'done' until the tests catch what the change does.",
   "author": {
     "name": "tasticlabs",
     "url": "https://github.com/tasticlabs"
@@ -9,5 +9,5 @@
   "homepage": "https://mutastic.io",
   "repository": "https://github.com/tasticlabs/plugins",
   "license": "Apache-2.0",
-  "keywords": ["mutation-testing", "java", "testing", "gradle", "maven"]
+  "keywords": ["mutation-testing", "java", "kotlin", "rust", "swift", "testing", "gradle", "maven", "cargo"]
 }

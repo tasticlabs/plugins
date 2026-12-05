@@ -16,13 +16,23 @@ for the project instead.
 
 ## mutastic
 
-[mutastic](https://mutastic.io) is mutation testing for Java: it plants small bugs in your code,
-runs your tests, and says which ones got past them. This plugin brings it into Claude Code, so the
-tests Claude writes are checked while it's still in the code, not later in CI or a review.
+[mutastic](https://mutastic.io) is mutation testing for Java, Kotlin, Rust and Swift: it plants
+small bugs in your code, runs your tests, and says which ones got past them. This plugin brings it
+into Claude Code, so the tests Claude writes are checked while it's still in the code, not later in
+CI or a review.
 
 - **The mutastic skill** tells Claude how to read mutastic's cards, write the test each one asks
   for, prove it with `mutastic verify`, and propose an ignore, rather than contrive a test, when a
   case can't happen.
+- **The backlog skill** (`/mutastic:backlog`) works through the mutants a project's tests already
+  miss: Claude takes the one `mutastic next` says is most worth a test, writes the test, proves it
+  with `mutastic verify`, or proposes an ignore when a test would be contrived, then asks for the
+  next, until the budget you give it runs out (`/mutastic:backlog 10` for ten items,
+  `/mutastic:backlog 30m` for half an hour). It changes tests only, and ends with what it fixed,
+  what it declined and why, and what's left. Asking Claude to "improve this project's tests with
+  mutastic" starts it too. It also knows how to set mutastic up in CI so only new misses fail the
+  build (`mutastic baseline`, then `mutastic run --fail-on-new`), and how to ask mutastic why one
+  mutant survived (`mutastic explain`).
 - **The gate** holds "done". When you start a task, it notes where the task starts; when Claude
   says it's finished, it runs mutastic on the lines the task changed. While a mutant there is
   missed, Claude gets the cards back and carries on. An ignore Claude made itself, or a test taken
@@ -44,8 +54,9 @@ tests Claude writes are checked while it's still in the code, not later in CI or
 
 - **mutastic itself**, with `mutastic gate`: `curl -fsSL https://mutastic.io/install.sh | sh`. The
   plugin tells you, and Claude, if it's missing or too old.
-- **A project in git that mutastic reads:** Java built with Gradle or Maven, with a JDK, or Rust
-  built with Cargo.
+- **A project in git that mutastic reads:** Java or Kotlin built with Gradle or Maven, with a JDK;
+  Rust built with Cargo; or Swift built with SwiftPM or Xcode, with Swift 6.0 or Xcode 16 or
+  later.
   mutastic decides which projects it reads, so the plugin stays out of the way anywhere else.
 - **Permission for Claude to run mutastic.** A plugin can't grant it, so add it to the project's
   `.claude/settings.json`, or your own:
@@ -76,7 +87,7 @@ then `/reload-plugins`. The [docs](https://docs.mutastic.io) have everything els
 
 ## mutastic for Codex
 
-The same plugin, skill and gate run in OpenAI's [Codex](https://developers.openai.com/codex), which
+The same plugin, skills and gate run in OpenAI's [Codex](https://developers.openai.com/codex), which
 reads this marketplace and runs the plugin's hooks as Claude Code does:
 
 ```sh
@@ -88,6 +99,9 @@ or `/plugins` inside Codex. Then start a new session and, in `/hooks`, trust mut
 "mutastic gate: noting where the task starts" and "mutastic gate: checking the tests catch the
 mutants on the changed lines". Codex runs a plugin's hooks only once you have, and again after each
 update (`codex plugin marketplace upgrade tasticlabs`).
+
+In Codex, ask for the backlog by the skill's name: "work through ten of the missed mutants with the
+backlog skill".
 
 Codex runs the agent's commands in a sandbox where a Gradle or Maven build can't reach its caches or
 the network. A plugin can't grant permissions, so to let Codex run mutastic, outside the sandbox and
@@ -104,7 +118,7 @@ it run any build task outside the sandbox. The gate itself isn't affected: Codex
 
 ## mutastic for opencode
 
-The same gate and skill for [opencode](https://opencode.ai), as the `opencode-mutastic` package:
+The same gate and skills for [opencode](https://opencode.ai), as the `opencode-mutastic` package:
 
 ```sh
 opencode plugin opencode-mutastic        # for this project
@@ -112,6 +126,9 @@ opencode plugin opencode-mutastic -g     # for every project
 ```
 
 then restart opencode. `opencode plugin opencode-mutastic --force` updates it.
+
+`/mutastic-backlog 10` works through ten of the project's missed mutants, as the backlog skill does
+in Claude Code.
 
 opencode can't hold an agent's stop, so the gate works a little differently: when a session goes
 idle, the plugin runs `mutastic gate check`, and if the task isn't done, sends the cards back as

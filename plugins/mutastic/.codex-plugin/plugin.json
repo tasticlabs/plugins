@@ -1,7 +1,7 @@
 {
   "name": "mutastic",
-  "version": "0.3.0",
-  "description": "Mutation testing for Java and Rust, for coding agents: the mutastic skill, and a gate in the agent's Stop hook that holds 'done' until the tests catch what the change does.",
+  "version": "0.4.0",
+  "description": "Mutation testing for Java, Kotlin, Rust and Swift, for coding agents: the mutastic skill, a backlog skill that works through a project's missed mutants, and a gate in the agent's Stop hook that holds 'done' until the tests catch what the change does.",
   "author": {
     "name": "tasticlabs",
     "url": "https://github.com/tasticlabs"
@@ -9,17 +9,17 @@
   "homepage": "https://mutastic.io",
   "repository": "https://github.com/tasticlabs/plugins",
   "license": "Apache-2.0",
-  "keywords": ["mutation-testing", "java", "testing", "gradle", "maven"],
+  "keywords": ["mutation-testing", "java", "kotlin", "rust", "swift", "testing", "gradle", "maven", "cargo"],
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "mutastic",
-    "shortDescription": "Check that the tests catch what a Java change does",
-    "longDescription": "mutastic plants small bugs in the lines a task changed and runs the tests against each. The mutastic skill teaches the loop: read each card, write the test it asks for, prove it with mutastic verify, and propose an ignore when a case can't happen. The gate holds 'done' until the tests catch what the change does, and hands over to you when the agent can't get there.",
+    "shortDescription": "Check that the tests catch what a change does, and work through the misses",
+    "longDescription": "mutastic plants small bugs in the lines a task changed and runs the tests against each. The mutastic skill teaches the loop: read each card, write the test it asks for, prove it with mutastic verify, and propose an ignore when a case can't happen. The backlog skill works through a project's existing missed mutants one mutastic next at a time, tests only, until a budget runs out. The gate holds 'done' until the tests catch what the change does, and hands over to you when the agent can't get there.",
     "developerName": "tasticlabs",
     "category": "Coding",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://mutastic.io",
-    "defaultPrompt": ["Check that my tests catch what this change does"]
+    "defaultPrompt": ["Check that my tests catch what this change does", "Work through ten of the missed mutants with the backlog skill"]
   }
 }

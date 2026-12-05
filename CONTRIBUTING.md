@@ -27,8 +27,9 @@ body wrapped at 72 that explains why: what was wrong or missing, and what the ch
 - **Type:** `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore` or
   `revert`. A breaking change adds `!` before the colon (`feat(cli)!: …`), or a
   `BREAKING CHANGE:` footer.
-- **Scope:** optional and lower case, the part changed: `skill` (the mutastic skill), `propose` (the
-  mutastic-propose skill), `gate`, `codex`, `opencode` or `marketplace`. Leave it out when a change
+- **Scope:** optional and lower case, the part changed: `skill` (the mutastic skill), `backlog`
+  (the backlog skill), `propose` (the mutastic-propose skill), `gate`, `codex`, `opencode` or
+  `marketplace`. Leave it out when a change
   spans several.
 - **Long lines:** URLs, indented or fenced code, and trailers such as `Co-Authored-By:` (last)
   may run past 72.

@@ -1,7 +1,7 @@
 {
   "name": "opencode-mutastic",
-  "version": "0.2.0",
-  "description": "Mutation testing for Java and Rust, for opencode: the mutastic skill, and a gate that holds 'done' until the tests catch what the change does.",
+  "version": "0.3.0",
+  "description": "Mutation testing for Java, Kotlin, Rust and Swift, for opencode: the mutastic skill, a /mutastic-backlog command, and a gate that holds 'done' until the tests catch what the change does.",
   "type": "module",
   "main": "mutastic.js",
   "files": [
@@ -15,6 +15,8 @@
     "mutation-testing",
     "java",
     "rust",
+    "swift",
+    "kotlin",
     "mutastic"
   ],
   "homepage": "https://docs.mutastic.io/agents/other-agents/",
@@ -25,7 +27,7 @@
   },
   "license": "Apache-2.0",
   "scripts": {
-    "prepack": "mkdir -p skills/mutastic && cp ../plugins/mutastic/skills/mutastic/SKILL.md skills/mutastic/"
+    "prepack": "mkdir -p skills && cp -R ../plugins/mutastic/skills/. skills/"
   },
   "peerDependencies": {
     "@opencode-ai/plugin": ">=1.18"

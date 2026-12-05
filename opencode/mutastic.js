@@ -52,17 +52,19 @@ export const MutasticGate = async ({ client, worktree }) => {
   const tell = (message, variant = "info") =>
     client.tui.showToast({ body: { message, variant } }).catch(() => {})
 
-  // The mutastic skill, told to a gated session's agent with the gate's note. opencode reads skills
-  // from its own directories, not reliably from a plugin's, so it comes in the system prompt, and
-  // only where a task is gated.
-  const skill = (() => {
+  // A skill's text, from the copy packed with the plugin. opencode reads skills from its own
+  // directories, not reliably from a plugin's, so the mutastic skill comes in the system prompt,
+  // only where a task is gated, and the backlog skill as the /mutastic-backlog command.
+  const skillText = (name) => {
     try {
-      const file = join(dirname(fileURLToPath(import.meta.url)), "skills", "mutastic", "SKILL.md")
+      const file = join(dirname(fileURLToPath(import.meta.url)), "skills", name, "SKILL.md")
       return readFileSync(file, "utf8").replace(/^---[\s\S]*?---\s*/, "")
     } catch {
       return ""
     }
-  })()
+  }
+  const skill = skillText("mutastic")
+  const backlog = skillText("backlog")
 
   const isSubtask = async (id) => {
     const session = await client.session.get({ path: { id } }).catch(() => null)
@@ -70,6 +72,16 @@ export const MutasticGate = async ({ client, worktree }) => {
   }
 
   return {
+    // /mutastic-backlog: work through the project's missed mutants, one `mutastic next` at a time.
+    // A command of that name in the person's own config stays theirs.
+    config: async (config) => {
+      if (!backlog) return
+      config.command ??= {}
+      config.command["mutastic-backlog"] ??= {
+        description: "Work through the project's missed mutants one mutastic next at a time, tests only, until the budget runs out",
+        template: `${backlog.trimEnd()}\n\nThe budget and module, if given: $ARGUMENTS`,
+      }
+    },
     // Where the task starts, once a session, told to the agent in its next system prompt.
     "chat.message": async ({ sessionID }) => {
       stopped.delete(sessionID)

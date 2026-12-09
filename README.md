@@ -16,10 +16,9 @@ for the project instead.
 
 ## mutastic
 
-[mutastic](https://mutastic.io) is mutation testing for Java, Kotlin, Rust and Swift: it plants
-small bugs in your code, runs your tests, and says which ones got past them. This plugin brings it
-into Claude Code, so the tests Claude writes are checked while it's still in the code, not later in
-CI or a review.
+[mutastic](https://mutastic.io) is mutation testing: it plants small bugs in your code, runs your
+tests, and says which ones got past them. This plugin brings it into Claude Code, so the tests
+Claude writes are checked while it's still in the code, not later in CI or a review.
 
 - **The mutastic skill** tells Claude how to read mutastic's cards, write the test each one asks
   for, prove it with `mutastic verify`, and propose an ignore, rather than contrive a test, when a
@@ -54,10 +53,9 @@ CI or a review.
 
 - **mutastic itself**, with `mutastic gate`: `curl -fsSL https://mutastic.io/install.sh | sh`. The
   plugin tells you, and Claude, if it's missing or too old.
-- **A project in git that mutastic reads:** Java or Kotlin built with Gradle or Maven, with a JDK;
-  Rust built with Cargo; or Swift built with SwiftPM or Xcode, with Swift 6.0 or Xcode 16 or
-  later.
-  mutastic decides which projects it reads, so the plugin stays out of the way anywhere else.
+- **A project in git that mutastic reads,** in a language one of its editions covers: the
+  [docs](https://docs.mutastic.io/) say what each needs. mutastic decides which projects it
+  reads, so the plugin stays out of the way anywhere else.
 - **Permission for Claude to run mutastic.** A plugin can't grant it, so add it to the project's
   `.claude/settings.json`, or your own:
 

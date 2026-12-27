@@ -35,8 +35,10 @@ git -C "$project" rev-parse --verify -q HEAD >/dev/null 2>&1 || exit 0
 if ! command -v "$mutastic" >/dev/null 2>&1; then
   # Without mutastic, nothing can say whether this is a project it reads. Say so only where it
   # plainly is one, rather than in every repository the agent opens.
-  for build in pom.xml build.gradle build.gradle.kts settings.gradle settings.gradle.kts Cargo.toml; do
-    [ -f "$project/$build" ] && break
+  for build in "$project"/pom.xml "$project"/build.gradle "$project"/build.gradle.kts \
+    "$project"/settings.gradle "$project"/settings.gradle.kts "$project"/Cargo.toml \
+    "$project"/Package.swift "$project"/*.xcodeproj "$project"/*.xcworkspace; do
+    [ -e "$build" ] && break
     build=
   done
   [ -n "$build" ] || exit 0

@@ -8,12 +8,13 @@
 //
 // Install: opencode plugin opencode-mutastic (add -g for every project).
 import { spawn } from "node:child_process"
-import { existsSync, readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 // Where a missing mutastic is worth a word: a project it plainly reads. Elsewhere, nothing.
-const BUILDS = ["pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts", "Cargo.toml"]
+const BUILDS = ["pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts", "Cargo.toml", "Package.swift"]
+const XCODE = /\.(xcodeproj|xcworkspace)$/
 const INSTALL = "curl -fsSL https://mutastic.io/install.sh | sh"
 
 /** What a command printed and how it exited; exit -1 when it couldn't start. */
@@ -43,7 +44,13 @@ export const MutasticGate = async ({ client, worktree }) => {
   const stopped = new Set()
 
   const inGit = async () => (await run("git", ["rev-parse", "--verify", "-q", "HEAD"], project)).exit === 0
-  const plainlyABuild = () => BUILDS.some((file) => existsSync(join(project, file)))
+  const plainlyABuild = () => {
+    try {
+      return readdirSync(project).some((name) => BUILDS.includes(name) || XCODE.test(name))
+    } catch {
+      return false
+    }
+  }
 
   /** The gate's answer as a Claude Code hook gives it, which says the session it's for. */
   const gate = (action, sessionID) =>
